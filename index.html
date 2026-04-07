@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Média</title>
+
+<style>
+ body{
+  text-align:center;
+  background-color:#f0f0f0;
+  font-family:Arial, sans-serif;
+}
+
+.box{
+  background-color: #5d89a8;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+input{
+  padding:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+  width:80%;
+}
+
+button{
+  padding:10px;
+  width:85%;
+  border:none;
+  border-radius:5px;
+  background-color:#333;
+  color:white;
+  cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Cálculo de Média</h1>
+
+  <input type="number" id="n1" placeholder="Primeiro número">
+  <br><br>
+
+  <input type="number" id="n2" placeholder="Segundo número">
+  <br><br>
+
+  <button onclick="calcularMedia()">Calcular</button>
+
+  <p id="resultado"></p>
+</div>
+
+<script>
+  function calcularMedia(){
+
+    var valor1 = document.getElementById("n1").value;
+    var valor2 = document.getElementById("n2").value;
+    var resultado = document.getElementById("resultado");
+
+    // validação
+    if(valor1 == "" || valor2 == ""){
+      resultado.innerHTML = "Digite os dois valores!";
+    }
+    else{
+
+      var num1 = Number(valor1);
+      var num2 = Number(valor2);
+
+      var media = (num1 + num2) / 2;
+
+      resultado.innerHTML = "Média: " + media;
+
+    }
+  }
+</script>
+
+</body>
+</html>
